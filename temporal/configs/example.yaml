@@ -1,0 +1,20 @@
+defaults: [_base, _self_]
+
+# One folder per patient. See README for the PNG layout.
+dataset:
+  root: data
+  name: shapes
+  image_episodes: 32  # Cross-patient MMR episodes per epoch.
+  video_episodes: 32  # Set to 0 for image-only training.
+
+checkpoint: checkpoints/sam2.1_hiera_base_plus.pt
+output: runs/example
+device: cuda
+workers: 2
+experiment:
+  num_frames: 7  # Six annotated supports and one unprompted query.
+  resolution: 1024
+  base_lr: 5.0e-6
+  vision_lr: 3.0e-6
+  total_optimizer_steps: 1000
+  warmup_optimizer_steps: 100
